@@ -1,0 +1,24 @@
+# Generated, device-private and potentially restricted data
+/out/
+/build/
+/dist/
+/artifacts/
+/firmware/
+/local/
+/logs/
+/backups/
+*.img
+*.ipsw
+*.dmg
+*.nand
+*.raw
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
