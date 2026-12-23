@@ -48,3 +48,18 @@ See TEST-PLAN.md for T01–T22, physical test obligations and data recovery. No 
 ## Status history
 
 - 2026-12-23: baseline initialized; public upstream research only; physical tests not performed. T22 local validation passed; 13/13 published files fetched and matched authored contents at baseline commit 0247bdb98b808b2ee24df3811d3c95cbddf44608. M00 and AOA-F-011 verified for documentation governance only.
+
+## Parallel modern iPhone track (approved 2026-12-23)
+
+| ID | Phase | Scope / PRD trace | Dependency | Status | Gate / acceptance |
+|---|---|---|---|---|---|
+| M10 | Research | Modern device inventory; FR-021/022/026 | F-012 | PLANNED | T23; every generation and major iOS release |
+| M11 | Remote prototype | Browser Android testing; FR-025 | M10, F-012 | PLANNED | T25 on exact current iPhone |
+| M12 | Local feasibility | Emulation and virtualization; FR-023/024 | M10, F-012 | PLANNED | T24; no unsupported acceleration claims |
+| M13 | Unified testing | Mode-aware interface; FR-027 | M11/M12, F-012 | PLANNED | T26; unavailable modes disabled |
+
+| ID / severity / confidence | Evidence and impact / assets | Solution / dependency / task | Status and testable acceptance | Verification evidence / reviewer-date / residual risk |
+|---|---|---|---|---|
+| AOA-F-012 / High / high | Modern iPhone execution modes unverified; misleading compatibility and remote access risk | M10–M13: capability inventory, isolated authenticated remote prototype, local feasibility, mode labels | OPEN; T23–T26; native support requires separate boot evidence | No implementation/tests; reviewed 2026-12-23; platform restrictions and physical access remain |
+
+Proceed with M10 in parallel with M01; remote prototype planning need not wait for iPhone 7 hardware.
