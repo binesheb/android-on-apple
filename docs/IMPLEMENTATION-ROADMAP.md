@@ -8,7 +8,7 @@ Statuses: NOT ASSESSED, OPEN, PLANNED, IN PROGRESS, BLOCKED, FIXED—UNVERIFIED,
 
 | ID | Phase | Scope / PRD trace | Dependency | Status | Gate / acceptance |
 |---|---|---|---|---|---|
-| M00 | Research | PRD, decisions, compatibility, provenance policy, recovery test plan; NFR-007/008 | F-011 | FIXED—UNVERIFIED | Docs check T22 and remote commit verification recorded |
+| M00 | Research | PRD, decisions, compatibility, provenance policy, recovery test plan; NFR-007/008 | F-011 | VERIFIED | T22 passed locally and all 13 files remotely matched baseline commit 0247bdb98b808b2ee24df3811d3c95cbddf44608 |
 | M01 | Research | Exact source/revision inventory and license clearance; FR-002, NFR-002/007 | UP-001–009, F-003, F-009 | PLANNED | All candidate entries classified, lock manifest and review; reproducible host plan |
 | M02 | Research | Read-only preflight + lab procedure; FR-001/019, NFR-001/010 | M01, F-001, F-002, F-004 | PLANNED | Mocked T01/T19 incl unsupported/cancel/low-space; real lab hardware confirmed before write |
 | M03 | Internal baseline | Source build/assemble reproducible reference; FR-002, NFR-002/006 | M01, F-005, F-006, F-009 | PLANNED | T02 pinned input and artifact hashes; host build logs, no physical writes |
@@ -37,7 +37,7 @@ The entries below identify risk or missing evidence, not confirmed exploitable f
 | AOA-F-008 / High / high | UPSTREAM UP-004 and SECURITY.md: upstream experimental security posture, no AoA security implementation | M05/M06/M07: isolated lab, no personal accounts, authenticated USB debugging, disable network root/SSH, secrets/log review, SELinux enforcing before beta | PLANNED; T07/T20/T21, no unintended listener, redaction and enforcement evidence | No AoA build; initial review 2026-12-23; upstream posture not assumed safe |
 | AOA-F-009 / High / high | PRD NFR-002/009: no reproducible builds, lock manifest, SBOM, signing or release procedure | M01/M03/M06: exact revision/digests, source/SBOM, least-privilege CI, signed artifact and tamper rejection, secure key custody | PLANNED; T02/T16/T21 independent build comparison, signature/digest verification and rollback | Docs only; initial review 2026-12-23; compromised dependencies remain possible |
 | AOA-F-010 / Medium / high | COMPATIBILITY: additional device and modem/untethered functionality unknown; misleading claims or unsafe hardware writes | M09: separate feasibility and legal review, exact SKU test evidence, no modem/emergency or universal compatibility claim | NOT ASSESSED; T17/T18 per device prior to support declaration | None; initial review 2026-12-23; potentially infeasible |
-| AOA-F-011 / Medium / high | README/initial commit: project governance needs persistent docs and validation | M00: publish canonical documents and linked validator; future maintenance rechecks | FIXED—UNVERIFIED; T22 passes and every document fetched from current main | Pending publication verification; initial review 2026-12-23; docs drift possible |
+| AOA-F-011 / Medium / high | README/initial commit: project governance needs persistent docs and validation | M00: publish canonical documents and linked validator; future maintenance rechecks | VERIFIED; T22 passed and all 13 files fetched from main matched intended contents | Local validator PASS: 12 required files, 30 requirements, 22 tests, 10 milestones, 11 findings and local links; baseline commit 0247bdb98b808b2ee24df3811d3c95cbddf44608 (all 13 remote files matched). Reviewer: ChatGPT documentation verification, 2026-12-23; future docs drift possible |
 
 ## Testing, deployments and quality gates
 
@@ -47,4 +47,4 @@ See TEST-PLAN.md for T01–T22, physical test obligations and data recovery. No 
 
 ## Status history
 
-- 2026-12-23: baseline initialized; public upstream research only; physical tests not performed.
+- 2026-12-23: baseline initialized; public upstream research only; physical tests not performed. T22 local validation passed; 13/13 published files fetched and matched authored contents at baseline commit 0247bdb98b808b2ee24df3811d3c95cbddf44608. M00 and AOA-F-011 verified for documentation governance only.
