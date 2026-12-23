@@ -38,3 +38,7 @@ Exact SKU, board, iOS build, host toolchain, firmware availability and artifact 
 | SELinux enforcing / secure debug | Reference is a development build, with material weaknesses | UNKNOWN T21 |
 
 Evidence references: [Sandcastle status](https://projectsandcastle.org/status), [iDroidik state](https://github.com/Aisamo-fi/iDroidik/blob/main/docs/STATE.md). When testing, record anonymized lab device label, exact model/build, AoA commit, artifact digest, host, test ID, objective observation, pass/fail and reviewer/date. Do not include serial/UDID/IMEI/keys.
+
+## Modern iPhone assessment
+
+Every current and future generation is a research target. Record exact model, iOS build, date and evidence separately for native boot, tethered boot, local emulation, hardware virtualization and remote browser access. All modern-device AoA modes are UNKNOWN until tested. Remote execution is not native compatibility. Reassess each generation and major iOS release (T23–T26).
