@@ -50,3 +50,7 @@ The reference Android image approach uses a GSI and a legacy Sandcastle kernel; 
 ## Deployment and operations
 
 No implemented deployment path. A release is bound to exact target and build manifest, has digest/signature, install prerequisites, known issues and verified rollback/recovery. Maintainer must approve physical-device operations. CI may only build/test on host or emulation without device credentials; hardware-in-loop is manual/isolated until lab is explicitly approved. Use local synthetic diagnostics; do not expose persistent root listeners. Update status and test evidence on each change.
+
+## ADR-009: Parallel modern-device testing (accepted direction)
+
+Native boot remains core. Separate remote Android host with authenticated TLS browser access, isolated disposable sessions and no public ADB; local emulation and documented virtualization are independent research paths. Mode selector distinguishes execution location and disables unsupported modes. Capability probe is read-only. See PRD FR-021–027 and roadmap M10–M13.
