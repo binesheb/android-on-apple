@@ -40,3 +40,12 @@ Date/time zone, reviewer, commit, test ID, requirement/milestone, exact model id
 ## Failure handling and release rollback
 
 Stop, disconnect only if safe according to device-specific guidance, capture sanitized stage/logs; do not retry automatically or issue destructive commands. Assess host vs boot vs kernel vs storage failure. Preserve backup and evidence; notify owner. Use only reviewed model-specific recovery procedure to return to iOS. If reinstallation or erasure is needed, get separate informed owner approval. After success verify synthetic files, basic iOS boot and battery health, then update compatibility and findings. If recovery cannot be demonstrated, release remains blocked.
+
+## Modern-device tests
+
+| ID | Type | Test / expected observable result |
+|---|---|---|
+| T23 | Research/read-only | Exact model/iOS, dated evidence, no writes; unknown capabilities explicit. |
+| T24 | Physical | Local emulator boot/APK and thermal/performance tests; separately verify documented virtualization availability. |
+| T25 | Host + physical | Authenticated TLS browser access to isolated Android host, interactive UI, APK and session cleanup; reject unauthorized access. |
+| T26 | Host + physical | Label native, emulated, virtual and remote modes; disable unsupported modes; record exact device and host. |
