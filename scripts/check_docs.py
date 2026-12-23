@@ -29,11 +29,11 @@ prd = (ROOT / "docs/PRD.md").read_text(encoding="utf-8")
 roadmap = (ROOT / "docs/IMPLEMENTATION-ROADMAP.md").read_text(encoding="utf-8")
 test_plan = (ROOT / "docs/TEST-PLAN.md").read_text(encoding="utf-8")
 reqs = re.findall(r"^\| (AOA-(?:FR|NFR)-\d{3}) \|", prd, re.M)
-expected_reqs = {f"AOA-FR-{i:03}" for i in range(1, 21)} | {f"AOA-NFR-{i:03}" for i in range(1, 11)}
+expected_reqs = {f"AOA-FR-{i:03}" for i in range(1, 28)} | {f"AOA-NFR-{i:03}" for i in range(1, 11)}
 if len(reqs) != len(set(reqs)) or not expected_reqs.issubset(reqs):
     errors.append("Missing or duplicate PRD requirement IDs")
 test_ids = re.findall(r"^\| (T\d{2}) \|", test_plan, re.M)
-if len(test_ids) != len(set(test_ids)) or not {f"T{i:02}" for i in range(1, 23)}.issubset(test_ids):
+if len(test_ids) != len(set(test_ids)) or not {f"T{i:02}" for i in range(1, 27)}.issubset(test_ids):
     errors.append("Missing or duplicate test IDs")
 for line in prd.splitlines():
     if re.match(r"^\| AOA-(?:FR|NFR)-\d{3} \|", line):
