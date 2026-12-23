@@ -96,3 +96,17 @@ Aging legacy kernel and exploit-dependent boot chain; APFS/storage corruption; b
 ## 9. Requirements traceability and change control
 
 Each requirement maps to a milestone in IMPLEMENTATION-ROADMAP.md and T-ID in TEST-PLAN.md. Status derives from recorded tests, never upstream claims. Change requests must identify affected IDs, rationale, priority, acceptance criteria, dependency and maintainer decision. Keep numbered IDs stable even if deferred. Document device/version scope with each result.
+
+## 10. Modern iPhone testing (approved 2026-12-23)
+
+Maintain parallel native boot research and non-destructive testing on current and future iPhones. Prioritize authenticated browser-based remote Android, then local emulation and documented virtualization feasibility. Remote execution is not native support. Assess exact model and iOS version at each generation and major iOS release. Never authorize writes on unknown devices.
+
+| ID | Phase / priority | Requirement | Measurable acceptance |
+|---|---|---|---|
+| AOA-FR-021 | P0 M | Modern iPhone research | Record exact model/iOS and dated feasibility evidence (T23). |
+| AOA-FR-022 | P0 M | Read-only capability detection | Unknown capabilities explicit; no writes (T23). |
+| AOA-FR-023 | P1 S | Local emulation | Boot licensed image, test APK and measure thermal/performance on exact device (T24). |
+| AOA-FR-024 | P1 C | Virtualization | Verify documented API/entitlement and actual acceleration (T24). |
+| AOA-FR-025 | P1 M | Remote testing | Authenticated isolated browser session, Android UI and APK test, cleanup (T25). |
+| AOA-FR-026 | P0 M | Generation review | Reassess every new iPhone and major iOS release (T23). |
+| AOA-FR-027 | P2 S | Unified interface | Label execution mode and disable unsupported modes (T26). |
